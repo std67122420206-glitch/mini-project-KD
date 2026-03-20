@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Add Season</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+	<style>
+		.add-container { max-width: 480px; margin: 40px auto; background: #232526; border-radius: 12px; box-shadow: 0 2px 16px #111; padding: 32px; }
+		h2 { text-align: center; color: #fafafa; margin-bottom: 24px; }
+		form { display: flex; flex-direction: column; gap: 18px; }
+		label { color: #e0e0e0; margin-bottom: 6px; }
+		input, select { padding: 10px; border-radius: 6px; border: 1px solid #333; background: #181a1b; color: #fafafa; }
+		button { background: #2f81f7; color: #fff; border: none; padding: 12px 0; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 12px; }
+		button:hover { background: #00ff9c; color: #232526; }
+	</style>
+</head>
+<body>
+	<div class="add-container">
+		<h2>Add New Season</h2>
+		<form method="post" action="/add">
+			<label for="name">Season Name</label>
+			<input type="text" id="name" name="name" required>
+
+			<label for="from_date">From</label>
+			<input type="text" id="from_date" name="from_date" placeholder="e.g. July 1971" required>
+
+			<label for="to_date">To</label>
+			<input type="text" id="to_date" name="to_date" placeholder="e.g. March 2026" required>
+
+			<label for="episodes">Episodes</label>
+			<input type="number" id="episodes" name="episodes" min="1" required>
+
+			<button type="submit">Add Season</button>
+		</form>
+	</div>
+</body>
+</html>

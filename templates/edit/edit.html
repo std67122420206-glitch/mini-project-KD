@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Season</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #181a1b; color: #e0e0e0; }
+        .container { max-width: 500px; margin: 40px auto; background: #232526; border-radius: 12px; box-shadow: 0 2px 16px #111; padding: 32px; }
+        h1 { text-align: center; margin-bottom: 24px; color: #fafafa; }
+        label { display: block; margin-bottom: 8px; font-size: 16px; }
+        input { width: 100%; padding: 10px; margin-bottom: 18px; border-radius: 6px; border: 1px solid #444; background: #202124; color: #fafafa; font-size: 15px; }
+        button { width: 100%; background: #2f81f7; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+        a { display: block; text-align: center; margin-top: 18px; color: #2f81f7; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Season</h1>
+        <form method="POST">
+            <label for="name">Season Name</label>
+            <input type="text" id="name" name="name" value="{{ season.name }}" required>
+
+            <label for="from_date">From Date</label>
+            <input type="text" id="from_date" name="from_date" value="{{ season.from_date }}" required>
+
+            <label for="to_date">To Date</label>
+            <input type="text" id="to_date" name="to_date" value="{{ season.to_date }}" required>
+
+            <label for="episodes">Episodes</label>
+            <input type="number" id="episodes" name="episodes" value="{{ season.episodes }}" min="0" required>
+
+            <button type="submit">Update</button>
+        </form>
+        <a href="{{ url_for('show_seasons') }}">Back to Seasons</a>
+    </div>
+</body>
+</html>

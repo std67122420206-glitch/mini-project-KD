@@ -1,0 +1,248 @@
+/* ==============================
+   IMPORT FONT
+============================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* ==============================
+   ROOT VARIABLES
+============================== */
+:root {
+    --bg: #0f1117;
+    --card: rgba(22, 27, 34, 0.6);
+    --accent: #00ff9c;
+    --accent2: #2f81f7;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --glass: blur(12px);
+    --radius: 16px;
+}
+
+/* ==============================
+   GLOBAL
+============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top, #1a1f2b, #0f1117);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==============================
+   HEADER (GLASS)
+============================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 30px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: var(--glass);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.social a {
+    margin-left: 15px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social a:hover {
+    color: var(--accent);
+}
+
+/* ==============================
+   NAVBAR (STICKY + GLASS)
+============================== */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+
+    background: rgba(22, 27, 34, 0.6);
+    backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+nav h1 {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* underline hover */
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: var(--accent);
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ==============================
+   BANNER
+============================== */
+.banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    padding: 100px 20px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(47,129,247,0.08),
+        rgba(0,255,156,0.05)
+    );
+
+    animation: fadeIn 1s ease;
+}
+
+.banner-text {
+    max-width: 600px;
+    padding: 40px;
+
+    background: var(--card);
+    backdrop-filter: var(--glass);
+
+    border-radius: var(--radius);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.6),
+        inset 0 1px 1px rgba(255,255,255,0.05);
+
+    animation: slideUp 1s ease;
+}
+
+.banner-text h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.banner-text p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* ==============================
+   BUTTON
+============================== */
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 28px;
+
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: black;
+
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0,255,156,0.3);
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+
+    box-shadow:
+        0 0 20px rgba(0,255,156,0.6),
+        0 0 40px rgba(47,129,247,0.4);
+}
+
+/* ==============================
+   FOOTER
+============================== */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: var(--glass);
+
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--muted);
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .banner-text h2 {
+        font-size: 28px;
+    }
+
+    .banner-text {
+        padding: 25px;
+    }
+}
